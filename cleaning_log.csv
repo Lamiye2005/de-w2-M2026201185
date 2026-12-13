@@ -1,0 +1,11 @@
+﻿addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+orders: tam eyni sətirlər silindi [Unikallıq],61570,61185,385,"Təkrar yüklənmə; sətirlər tam eynidir, biri saxlanıldı"
+orders: boş amount silindi [Tamlıq],61185,60996,189,"Məbləğ əsas göstəricidir, uydurma dəyər yazılmadı"
+orders: mənfi amount silindi [Düzgünlük],60996,60703,293,"Mənfi məbləğ new/cancelled statuslarında da var, qaytarma deyil, səhvdir"
+orders: 2027-03-15 tarixli sətirlər silindi [Vaxtında olma],60703,60576,127,"Gələcək tarix, hamısı eyni gündür, səhv/yer tutucu dəyər"
+orders: amount > 1000 silindi [Düzgünlük/outlier],60576,60458,118,"Paylanmada boşluq var (99%=227, 99.9%=13900); başqa mənşəli dəyərlərdir"
+orders: status standartlaşdırıldı [Ardıcıllıq],60458,60458,15065,Completed -> completed
+customers: tam eyni sətirlər silindi [Unikallıq],2208,2185,23,Merge zamanı sifarişlərin çoxalmaması üçün
+customers: city standartlaşdırıldı (11 -> 4) [Ardıcıllıq],2185,2185,1315,Eyni şəhərin müxtəlif yazılışları birləşdirildi
+customers: telefon +994XXXXXXXXX formatına salındı [Ardıcıllıq],2185,2185,2185,3 fərqli yazılış formatı vahidləşdirildi
+customers: boş email bayraqla saxlandı [Tamlıq],2185,2185,100,"Silinmədi, email_missing=True bayrağı əlavə edildi"
