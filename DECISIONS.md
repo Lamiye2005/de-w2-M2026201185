@@ -34,3 +34,8 @@
 - **Qərar:** left merge, city = "Naməlum", customer_found = False. Sətir sayı 60 458 → 60 458.
 - **Rədd edilən alternativ:** bu sətirləri silmək.
 - **Səbəb:** 784 sifariş 30 müştəri ID-sinə (2186-2215) aiddir, müştəri cədvəlində ən böyük ID 2185-dir. Sifarişlərin özü düzgündür, məbləğləri ümumi gəlirin təxminən 1.26%-ni (34 761.43 / 2 749 193.83) təşkil edir. Silsək gəliri azaltmış olardıq.
+
+## 8. Analitik cədvəllərdə seçimlər
+- **Qərar:** 1-ci və 2-ci sifariş arasındakı median bütün təmizlənmiş sifarişlər üzrə hesablandı (9.0 gün); yalnız completed variantı (17.0 gün) müqayisə üçün çap edildi. Şəhər x ay cədvəlində "Naməlum" sətri saxlanıldı.
+- **Rədd edilən alternativ:** medianı yalnız completed sifarişlərlə hesablamaq; "Naməlum" sətrini cədvəldən çıxarmaq.
+- **Səbəb:** tapşırıq (a)-da "yalnız tamamlanmış" deyir, (b)-də status şərti qoymur. completed götürəndə sifarişlərin təxminən yarısı düşür, "ilk" və "ikinci" sifariş zamanca aralanır və median 9-dan 17-yə qalxır. "Naməlum" 18 140.24 gəlir verir, çıxarsaq ümumi gəlir azalar.
