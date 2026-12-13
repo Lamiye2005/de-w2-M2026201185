@@ -1,0 +1,5 @@
+﻿*.csv
+*.jsonl
+.venv/
+__pycache__/
+!cleaning_log.csv
