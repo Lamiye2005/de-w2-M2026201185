@@ -1,0 +1,29 @@
+SORT BY [col("city"), col("month")]
+  AGGREGATE[maintain_order: false]
+    [col("amount").sum().alias("revenue")] BY [col("city"), col("month")]
+    FROM
+    simple π 3/3 ["city", "month", "amount"]
+       WITH_COLUMNS:
+       [col("city").fill_null(["Naməlum"]), col("order_date").dt.to_string().alias("month")] 
+        simple π 3/3 ["order_date", "amount", "city"]
+          LEFT JOIN:
+          LEFT PLAN ON: [col("customer_id")]
+            simple π 3/3 ["order_date", "amount", ... 1 other column]
+              FILTER col("order_date").is_between([2026-01-01, 2027-01-01]) & (col("status") == "completed")
+              FROM
+                simple π 4/4 ["order_date", "amount", ... 2 other columns]
+                   WITH_COLUMNS:
+                   [col("order_date").str.strptime(["raise"]), col("status").str.strip_chars([null]).str.to_lowercase()] 
+                    simple π 4/4 ["customer_id", "order_date", ... 2 other columns]
+                      UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+                        Csv SCAN [orders_2026201185.csv]
+                        PROJECT */5 COLUMNS
+                        SELECTION: (col("amount").is_not_null() & ((col("amount") >= 0.0) & (col("amount") <= 1000.0)))
+                        ESTIMATED ROWS: 62828
+          RIGHT PLAN ON: [col("customer_id")]
+            SELECT [col("customer_id"), col("city").str.strip_chars([null]).str.to_lowercase().replace([["baki", "bakı", … "lənkəran"], ["Bakı", "Bakı", … "Lənkəran"]])]
+              simple π 2/2 ["customer_id", "city"]
+                UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+                  NDJson SCAN [customers_2026201185.jsonl]
+                  PROJECT */4 COLUMNS
+          END LEFT JOIN
