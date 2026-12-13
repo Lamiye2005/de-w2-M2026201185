@@ -29,3 +29,8 @@
 - **Qərar:** 2 208 → 2 185 (23 dublikat); city 11 → 4 yazılış; telefon +994XXXXXXXXX formatına.
 - **Rədd edilən alternativ:** dublikatları saxlayıb merge-də validate-ni söndürmək.
 - **Səbəb:** müştəri cədvəlində dublikat qalsa, merge sifarişləri çoxaldar. validate="many_to_one" bunu tutur, ona görə əvvəl dublikatları silirik.
+
+## 7. Müştərisi tapılmayan sifarişlər saxlandı (784 sətir)
+- **Qərar:** left merge, city = "Naməlum", customer_found = False. Sətir sayı 60 458 → 60 458.
+- **Rədd edilən alternativ:** bu sətirləri silmək.
+- **Səbəb:** 784 sifariş 30 müştəri ID-sinə (2186-2215) aiddir, müştəri cədvəlində ən böyük ID 2185-dir. Sifarişlərin özü düzgündür, məbləğləri ümumi gəlirin təxminən 1.26%-ni (34 761.43 / 2 749 193.83) təşkil edir. Silsək gəliri azaltmış olardıq.

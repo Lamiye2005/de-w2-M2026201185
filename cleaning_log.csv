@@ -9,3 +9,5 @@ customers: tam eyni sətirlər silindi [Unikallıq],2208,2185,23,Merge zamanı s
 customers: city standartlaşdırıldı (11 -> 4) [Ardıcıllıq],2185,2185,1315,Eyni şəhərin müxtəlif yazılışları birləşdirildi
 customers: telefon +994XXXXXXXXX formatına salındı [Ardıcıllıq],2185,2185,2185,3 fərqli yazılış formatı vahidləşdirildi
 customers: boş email bayraqla saxlandı [Tamlıq],2185,2185,100,"Silinmədi, email_missing=True bayrağı əlavə edildi"
+"merge: orders + customers (left, many_to_one) [Dəqiqlik]",60458,60458,0,"Sətir sayı dəyişmədi, sətir çoxalması yoxdur"
+"merge: müştərisi tapılmayan sifarişlər saxlandı, city=Naməlum [Dəqiqlik]",60458,60458,784,"customer_id 2186-2215 müştəri cədvəlində yoxdur; sifarişlər düzgündür, silsək gəlir azalar"
